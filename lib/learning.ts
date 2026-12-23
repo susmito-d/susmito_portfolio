@@ -62,7 +62,7 @@ export const log: LogEntry[] = [
   {
     date: "2026-12-19",
     label: "19 Dec 2026",
-    text: "Networking and SSH. I understand networking a little. SSH confused me, because I'm on WSL and couldn't run an SSH server. Later I learned about the OpenSSH server, which is how I can practise networking, SSH and tmux.",
+    text: "Networking, SSH and tmux. I understand networking a little. SSH confused me, because I'm on WSL and couldn't run an SSH server. Later I learned about the OpenSSH server, which is how I can practise networking and SSH.",
   },
   {
     date: "2026-12-19",
