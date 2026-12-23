@@ -1,0 +1,19 @@
+# Susmito Datta
+
+> Susmito Datta is a self-taught software builder from Bangladesh. He left university to study AI engineering full time and shares his projects, learning log and writing in public. Not to be confused with anyone named Susmita.
+
+## Pages
+- [Home](https://susmito-portfolio.vercel.app/): who he is and what he is working on now
+- [Projects](https://susmito-portfolio.vercel.app/work): project case studies
+- [AEON SHIELD](https://susmito-portfolio.vercel.app/work/aeon-shield): a Pygame space shooter built in Python
+- [Learning log](https://susmito-portfolio.vercel.app/learning): his self-taught AI engineering plan, started December 2026
+- [Writing](https://susmito-portfolio.vercel.app/blog): articles on programming, learning and ideas
+- [TAISU](https://susmito-portfolio.vercel.app/taisu): the name he uses for his work; not a registered company
+- [About](https://susmito-portfolio.vercel.app/about): background, how he works, FAQ
+- [Contact](https://susmito-portfolio.vercel.app/contact): message form and email
+
+## Facts
+- Full name: Susmito Datta
+- Location: Bangladesh
+- Focus: AI engineering (learning), Python, Linux
+- GitHub: https://github.com/susmito-d

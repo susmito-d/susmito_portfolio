@@ -1,0 +1,137 @@
+// Everything on the Learning page and the "now" lines across the site.
+// Rule for this file: only add what has actually happened.
+
+export const now = {
+  phase: "Phase 0 · Foundation and development environment",
+  focus: "Git and GitHub",
+  // Short version used in the Home hero
+  short: "Finished Linux. Learning Git and GitHub",
+};
+
+export type LogEntry = { date: string; label: string; text: string };
+
+// Phases split the log. Each entry belongs to a phase by its date, so entries need no extra field.
+// When a new phase starts, add it here with its start date (newest last). The one before it
+// becomes "Completed", and you can give it a one-line `summary` of what you finished.
+export type Phase = { id: string; title: string; start: string; summary?: string };
+export const phases: Phase[] = [
+  {
+    id: "phase-0",
+    title: "Phase 0 · Foundation and development environment",
+    start: "2026-12-13",
+  },
+];
+
+// Newest first.
+export const log: LogEntry[] = [
+  {
+    date: "2026-12-23",
+    label: "23 Dec 2026",
+    text: "Completed the course, covering Git rebase, pushing code to GitHub, Pull Requests, and open-source workflows. Hands-on open-source contributions still need practice.",
+  },
+  {
+    date: "2026-12-22",
+    label: "22 Dec 2026",
+    text: "Learned branches, HEAD, merging, merge conflicts, git diff, stashing work in progress, switching and restoring commits, and understanding HEAD movement.",
+  },
+  {
+    date: "2026-12-21",
+    label: "21 Dec 2026",
+    text: "Started learning Git and GitHub. Covered git init, hidden .git directory, commits, logs, Git's internal workflow, and configuration.",
+  },
+  {
+    date: "2026-12-20",
+    label: "20 Dec 2026",
+    text: "Took a rest day and set up my own OpenSSH server, then hardened its security.",
+  },
+  {
+    date: "2026-12-19",
+    label: "19 Dec 2026",
+    text: "Finished the Linux course.",
+  },
+  {
+    date: "2026-12-19",
+    label: "19 Dec 2026",
+    text: "Terminal setup: dotfiles, .bashrc and Starship.",
+  },
+  {
+    date: "2026-12-19",
+    label: "19 Dec 2026",
+    text: "Learned tmux.",
+  },
+  {
+    date: "2026-12-19",
+    label: "19 Dec 2026",
+    text: "Networking and SSH. I understand networking a little. SSH confused me, because I'm on WSL and couldn't run an SSH server. Later I learned about the OpenSSH server, which is how I can practise networking, SSH and tmux.",
+  },
+  {
+    date: "2026-12-19",
+    label: "19 Dec 2026",
+    text: "Processes and systemd. I understand processes well. I need more work on systemd.",
+  },
+    {
+    date: "2026-12-18",
+    label: "18 Dec 2026",
+    text: "Today, I learned about standard input/output (I/O) and pipes in Linux, and how to use them to chain commands together.",
+  },
+  {
+    date: "2026-12-17",
+    label: "17 Dec 2026",
+    text: "Linux users, groups, and permissions. Also completed this portfolio building.",
+  },
+  {
+    date: "2026-12-16",
+    label: "16 Dec 2026",
+    text: "Vi and Vim in Linux. Also kept working on redesigning this portfolio website.",
+  },
+  {
+    date: "2026-12-15",
+    label: "15 Dec 2026",
+    text: "The file system, and viewing and manipulating files. Also kept working on redesigning this portfolio website.",
+  },
+  {
+    date: "2026-12-14",
+    label: "14 Dec 2026",
+    text: "Started Linux. The introduction, WSL setup, first commands and downloading software.",
+  },
+  {
+    date: "2026-12-13",
+    label: "13 Dec 2026",
+    text: "Started Phase 0 of the plan: foundation and development environment.",
+  },
+];
+
+// Checkpoints: a review every six months, counted from the start date, 13 December 2026.
+// `due` is the day the review is planned for. Move it if you get ahead or fall behind.
+// After a review, add `review` (4 or 5 lines: what I learned, where I'm behind, what's next).
+// For a longer write-up, publish a post and put its slug in `post`.
+// The page shows: Upcoming (before `due`), Due (after `due`, no review yet), Reviewed (has `review`).
+export type Checkpoint = { month: number; due: string; review?: string; post?: string };
+export const checkpoints: Checkpoint[] = [
+  { month: 6, due: "2027-06-13" },
+  { month: 12, due: "2027-12-13" },
+  { month: 18, due: "2028-06-13" },
+  { month: 24, due: "2028-12-13" },
+  { month: 30, due: "2029-06-13" },
+  { month: 36, due: "2029-12-13" },
+];
+
+// Courses and links I learn from. Always give a link a name; a bare URL looks bad on the page.
+export const resources = [
+  { topic: "Linux", title: "Learn Linux on the Command Line (Full 8-Hour Hands-On Course) (YouTube)", note: "The course I followed", url: "https://youtu.be/t8ImptcC0zk" },
+  { topic: "Linux", title: "Linux Command Line Cheat Sheet (KubeCraft)", note: "The cheat sheet I learned from", url: "https://linuxcommandlinesheet.netlify.app/" },
+  { topic: "Git", title: "Learn Git – Full Course for Beginners (YouTube)", note: "The course I followed", url: "https://youtu.be/zTjRZNkhiEU" },
+  { topic: "Git", title: "Git Official Documentation (Git)", note: "The documentation I learned from", url: "https://git-scm.com/docs" },
+];
+
+export const books = [
+  { title: "Fluent Python, 2nd edition", note: "Luciano Ramalho" },
+  { title: "Mathematics for Machine Learning", note: "Deisenroth, Faisal and Ong" },
+  { title: "Hands-On Machine Learning with Scikit-Learn and PyTorch", note: "Aurélien Géron" },
+  { title: "Build a Large Language Model (From Scratch)", note: "Sebastian Raschka" },
+  { title: "Designing Machine Learning Systems", note: "Chip Huyen" },
+  { title: "Designing Data-Intensive Applications, 2nd edition", note: "Martin Kleppmann and Chris Riccomini" },
+];
+
+// Optional: fill in as you go. The section appears when there is something in it.
+export const exercises: { title: string; text: string }[] = [];
