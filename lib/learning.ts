@@ -3,9 +3,9 @@
 
 export const now = {
   phase: "Phase 0 · Foundation and development environment",
-  focus: "Git and GitHub",
+  focus: "Python environment management tool (UV)",
   // Short version used in the Home hero
-  short: "Finished Linux. Learning Git and GitHub",
+  short: "Finished Git and GitHub. Learning UV",
 };
 
 export type LogEntry = { date: string; label: string; text: string };
