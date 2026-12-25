@@ -3,9 +3,9 @@
 
 export const now = {
   phase: "Phase 0 · Foundation and development environment",
-  focus: "Python environment management tool (UV)",
+  focus: "Docker (basics)",
   // Short version used in the Home hero
-  short: "Finished Git and GitHub. Learning UV",
+  short: "uv Finished. Learning Docker basics.",
 };
 
 export type LogEntry = { date: string; label: string; text: string };
@@ -25,24 +25,39 @@ export const phases: Phase[] = [
 // Newest first.
 export const log: LogEntry[] = [
   {
+    date: "2026-12-25",
+    label: "25 Dec 2026",
+    text: "Rest & Docker: Took a rest day and started exploring Docker basics in preparation for beginning a beginner-level course.",
+  },
+  {
+    date: "2026-12-24",
+    label: "24 Dec 2026",
+    text: "Exploring Ruff: Explored Ruff, an all-in-one Python tool for linting, formatting, and maintaining a consistent coding style through custom configurations.",
+  },
+  {
+    date: "2026-12-24",
+    label: "24 Dec 2026",
+    text: "uv Basics: Learned the basics of uv and explored its official documentation.",
+  },
+  {
     date: "2026-12-23",
     label: "23 Dec 2026",
-    text: "Completed the course, covering Git rebase, pushing code to GitHub, Pull Requests, and open-source workflows. Hands-on open-source contributions still need practice.",
+    text: "Git & GitHub Completed: Completed the course, covering Git rebase, pushing code to GitHub, Pull Requests, and open-source workflows. Hands-on open-source contributions still need practice.",
   },
   {
     date: "2026-12-22",
     label: "22 Dec 2026",
-    text: "Learned branches, HEAD, merging, merge conflicts, git diff, stashing work in progress, switching and restoring commits, and understanding HEAD movement.",
+    text: "Git Branching & Advanced Basics: Learned branches, HEAD, merging, merge conflicts, git diff, stashing work in progress, switching and restoring commits, and understanding HEAD movement.",
   },
   {
     date: "2026-12-21",
     label: "21 Dec 2026",
-    text: "Started learning Git and GitHub. Covered git init, hidden .git directory, commits, logs, Git's internal workflow, and configuration.",
+    text: "Git & GitHub Basics: Started learning Git and GitHub. Covered git init, hidden .git directory, commits, logs, Git's internal workflow, and configuration.",
   },
   {
     date: "2026-12-20",
     label: "20 Dec 2026",
-    text: "Took a rest day and set up my own OpenSSH server, then hardened its security.",
+    text: "Rest & Setup: Took a rest day and set up my own OpenSSH server, then hardened its security.",
   },
   {
     date: "2026-12-19",
