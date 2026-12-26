@@ -138,10 +138,15 @@ export const checkpoints: Checkpoint[] = [
 
 // Courses and links I learn from. Always give a link a name; a bare URL looks bad on the page.
 export const resources = [
-  { topic: "Linux", title: "Learn Linux on the Command Line (Full 8-Hour Hands-On Course) (YouTube)", note: "The course I followed", url: "https://youtu.be/t8ImptcC0zk" },
-  { topic: "Linux", title: "Linux Command Line Cheat Sheet (KubeCraft)", note: "The cheat sheet I learned from", url: "https://linuxcommandlinesheet.netlify.app/" },
-  { topic: "Git", title: "Learn Git – Full Course for Beginners (YouTube)", note: "The course I followed", url: "https://youtu.be/zTjRZNkhiEU" },
-  { topic: "Git", title: "Git Official Documentation (Git)", note: "The documentation I learned from", url: "https://git-scm.com/docs" },
+  { topic: "Linux", title: "Learn Linux on the Command Line (Full 8-Hour Hands-On Course)", note: "The course I followed", url: "https://youtu.be/t8ImptcC0zk" },
+  { topic: "Linux", title: "Linux Command Line Cheat Sheet", note: "The cheat sheet I learned from", url: "https://linuxcommandlinesheet.netlify.app/" },
+  { topic: "Git", title: "Learn Git – Full Course for Beginners", note: "The course I followed", url: "https://youtu.be/zTjRZNkhiEU" },
+  { topic: "Git", title: "Git Official Documentation", note: "The documentation I learned from", url: "https://git-scm.com/docs" },
+  { topic: "uv", title: "Python Tutorial: UV - A Faster, All-in-One Package Manager to Replace Pip and Venv", note: "The course I followed", url: "https://youtu.be/AMdG7IjgSPM" },
+  { topic: "uv", title: "uv Official Documentation", note: "The documentation I learned from", url: "https://docs.astral.sh/uv/" },
+  { topic: "Ruff", title: "Python Tutorial: Ruff - A Fast Linter & Formatter to Replace Multiple Tools and Improve Code Quality", note: "The course I followed", url: "https://youtu.be/828S-DMQog8" },
+  { topic: "Ruff", title: "Ruff Official Documentation", note: "The documentation I learned from", url: "https://beta.ruff.rs/docs/" },
+  { topic: "Docker", title: "Docker Tutorial for Beginners [FULL COURSE in 3 Hours]", note: "The course I followed", url: "https://youtu.be/3c-iBn73dDE" },
 ];
 
 export const books = [
