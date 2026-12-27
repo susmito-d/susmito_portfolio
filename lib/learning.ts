@@ -25,6 +25,11 @@ export const phases: Phase[] = [
 // Newest first.
 export const log: LogEntry[] = [
   {
+    date: "2026-12-27",
+    label: "27 Dec 2026",
+    text: "Docker: Explored Docker workflows, Docker Compose, Dockerfiles, and basic YAML. Practiced building and running a Python container, troubleshooting Docker DNS, and debugging application errors. Need more practice with Compose and YAML to understand them better.",
+  },
+  {
     date: "2026-12-26",
     label: "26 Dec 2026",
     text: "Docker Basics: Learned about Docker, containers, Docker vs. VMs, installed Docker in WSL, explored essential Docker commands, and practiced debugging containers.",
