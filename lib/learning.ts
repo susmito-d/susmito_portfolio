@@ -152,6 +152,7 @@ export const resources = [
   { topic: "Ruff", title: "Python Tutorial: Ruff - A Fast Linter & Formatter to Replace Multiple Tools and Improve Code Quality", note: "The course I followed", url: "https://youtu.be/828S-DMQog8" },
   { topic: "Ruff", title: "Ruff Official Documentation", note: "The documentation I learned from", url: "https://beta.ruff.rs/docs/" },
   { topic: "Docker", title: "Docker Tutorial for Beginners [FULL COURSE in 3 Hours]", note: "The course I followed", url: "https://youtu.be/3c-iBn73dDE" },
+  { topic: "Docker", title: "Docker Tutorial For Beginners - How To Containerize Python Applications", note: "The course I followed", url: "https://youtu.be/bi0cKgmRuiA" },
 ];
 
 export const books = [
