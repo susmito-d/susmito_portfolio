@@ -40,7 +40,7 @@ export default function LearningPage() {
             {now.phase}
           </p>
           <p className="body-2">
-            Started 13 December 2026. Current focus: {now.focus}.
+            Started 29 December 2026. Current focus: {now.focus}.
           </p>
         </div>
       </section>
