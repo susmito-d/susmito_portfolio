@@ -2,10 +2,10 @@
 // Rule for this file: only add what has actually happened.
 
 export const now = {
-  phase: "Phase 0 · Foundation and development environment",
-  focus: "Docker basics",
+  phase: "Phase 1 · Python Programming.",
+  focus: "Python Fundamentals.",
   // Short version used in the Home hero
-  short: "Finished uv. Learning Docker basics",
+  short: "Phase 1 · Python Fundamentals.",
 };
 
 // The plan has three parts. A part only shows activity once it has a phase.
