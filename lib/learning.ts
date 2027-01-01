@@ -37,19 +37,21 @@ export type Phase = { id: string; title: string; part: PartId; start: string; en
 export const phases: Phase[] = [
   {
     id: "phase-0",
-    title: "Phase 0 · Foundation and development environment",
+    title: "Phase 0 · Setup & Engineering Mindset",
     part: "core",
     start: "2026-12-13",
+    end: "2026-12-28",
+    summary: "Completed Phase 0, building a foundation in Linux, Git & GitHub, networking, SSH, terminal configuration, Python tools (uv and Ruff), and Docker. Set up my development environment and portfolio. Some areas, including systemd, SSH, open-source contributions, and Docker Compose, still need more hands-on practice.",
   },
   // When Phase 1 starts, remove the two slashes in front of each line and fill in the title and part.
   // Phase 0 then becomes "Completed" by itself if Phase 1 is also in the Core Track.
   // If Phase 1 is in another part, give Phase 0 an `end` date instead, for example end: "2026-12-27".
-  // {
-  //   id: "phase-1",
-  //   title: "Phase 1 · (name of the phase)",
-  //   part: "core", // "core", "supporting" or "advanced"
-  //   start: "2026-12-28",
-  // },
+  {
+    id: "phase-1",
+    title: "Phase 1 · Python Programming",
+    part: "core", 
+    start: "2026-12-29",
+  },
 ];
 
 // A pointer you can put on a log entry.
