@@ -74,6 +74,11 @@ export type LogEntry = {
 // Newest first.
 export const log: LogEntry[] = [
   {
+    date: "2026-12-28",
+    label: "28 Dec 2026",
+    text: "Docker basics completed. Phase 0 completed.",
+  },
+  {
     date: "2026-12-27",
     label: "27 Dec 2026",
     text: "Docker: Explored Docker workflows, Docker Compose, Dockerfiles, and basic YAML. Practiced building and running a Python container, troubleshooting Docker DNS, and debugging application errors. Need more practice with Compose and YAML to understand them better.",
