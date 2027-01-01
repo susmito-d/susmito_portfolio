@@ -76,6 +76,21 @@ export type LogEntry = {
 // Newest first.
 export const log: LogEntry[] = [
   {
+    date: "2027-01-01",
+    label: "1 Jan 2027",
+    text: "Updated my portfolio with new features, chores, and learning logs.",
+  },
+  {
+    date: "2026-12-31",
+    label: "31 Dec 2026",
+    text: "No learning. Took a rest day.",
+  },
+  {
+    date: "2026-12-30",
+    label: "30 Dec 2026",
+    text: "No learning. Took a rest day.",
+  },
+  {
     date: "2026-12-29",
     label: "29 Dec 2026",
     text: "Phase 1 started: Python programming. Started learning Python from the official documentation. Studied numbers, strings, lists, basic programming, control flow, loops, and functions. Practiced examples and explored the documentation structure",
