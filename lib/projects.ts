@@ -113,4 +113,43 @@ export const projects: Project[] = [
     // To add later: github: "https://github.com/susmito-d/…", learned: "…", aiAssistance: "…"
     schema: { applicationCategory: "Game", operatingSystem: "Android, Windows, Linux" },
   },
+  {
+    slug: "portfolio-website",
+    name: "Portfolio website",
+    category: "ai-assisted",
+    status: "Shipped",
+    tag: "Next.js · TypeScript",
+    blurb: "This site: my projects, a public learning log, and my writing in one place.",
+    image: "/projects/portfolio-website.jpg",
+    media: [
+      { type: "image", src: "/projects/portfolio-website.jpg", caption: "Home page" },
+      { type: "image", src: "/projects/portfolio-learning.jpg", caption: "Learning log" },
+      { type: "image", src: "/projects/portfolio-dark.jpg", caption: "Dark theme" },
+    ],
+    role: "Design, structure, plan and content: mine. AI helped me write the code.",
+    background:
+      "I already had a simple portfolio. I rebuilt it into a site that shows what I build, what I am learning and what I write.",
+    challenge:
+      "The old site was live and already known to Google, so the rebuild had to keep its addresses and search setup working. It also had to stay honest: the site only says what I have actually done, and anything unfinished is marked as in progress or coming soon.",
+    approach:
+      "I planned the pages and the content rules first: what each page is for, and what the site will never claim. Then I built it page by page with an AI coding assistant and reviewed each step. The content lives in a few simple data files, so adding a project, an article or a log entry needs no design work.",
+    whatBuilt: "A personal and engineering portfolio. The main pieces:",
+    features: [
+      "Light and dark themes, with light as the default",
+      "A case study for each project",
+      "A public learning log grouped into phases and the three parts of my plan, with six-monthly checkpoints",
+      "A section for links and courses that grows over time, and a list of things I still need to revisit",
+      "A writing section with categories, search and an article page with a table of contents",
+      "A step-by-step contact form that sends messages to my email",
+      "Search setup: sitemap, structured data and an llms.txt file that updates itself",
+    ],
+    tech: ["Next.js", "React", "TypeScript", "CSS", "Vercel"],
+    result:
+      "The site is live on Vercel, and it is where I publish my learning log and my writing.",
+    aiAssistance:
+      "AI helped me write the code. The design, the structure, the plan and the content are mine. The text is in my own words, and I used AI to refine it.",
+    next: "Keep the learning log and writing up to date, and add the six-month checkpoint reviews as I reach them.",
+    github: "https://github.com/susmito-d/susmito_portfolio",
+    demo: "https://susmito-portfolio.vercel.app",
+  },
 ];

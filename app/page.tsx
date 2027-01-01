@@ -25,7 +25,7 @@ export default function HomePage() {
             I build software, and I&apos;m teaching myself to engineer AI.
           </h1>
           <p className="lead rise" style={{ ["--i" as string]: 2 }}>
-            I&apos;m Susmito Datta, from Bangladesh.  I started coding on Android and now pursue AI engineering full-time,
+            I&apos;m Susmito Datta, from Bangladesh. I started coding on Android and now pursue AI engineering full time,
             documenting what I learn and build.
           </p>
           <div className="hero-actions rise" style={{ ["--i" as string]: 3 }}>

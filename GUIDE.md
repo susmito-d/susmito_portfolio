@@ -20,7 +20,7 @@ Website-এর বেশিরভাগ কাজ তুমি **কোনো de
 | About-এর লেখা | `app/about/page.tsx` |
 | TAISU পাতার লেখা | `app/taisu/page.tsx` |
 | রং, font, spacing | `app/globals.css` (একদম ওপরে) |
-| AI-এর জন্য site-এর সারসংক্ষেপ | `public/llms.txt` |
+| AI-এর জন্য site-এর সারসংক্ষেপ | নিজে তৈরি হয় (`app/llms.txt/route.ts`), হাতে বদলাতে হয় না |
 | ছবি | `public/` ফোল্ডার |
 
 Projects পাতা, Home, case study, Writing, আর sitemap, সব একই ফাইল থেকে পড়ে। তাই `lib/projects.ts`-এ একটা project যোগ করলে সব জায়গায় আসবে, আবার আলাদা করে কিছু করতে হবে না।
@@ -149,19 +149,14 @@ export const posts: Post[] = [
 ];
 ```
 
-### Cover ছবি (তিন ধাপের ক্রম, নিজে থেকে বাছাই হয়)
-1. **লেখার নিজের ছবি:** `cover: "/blog/linux-first-week.jpg"`। চাইলে একই নামের শেষে `-dark` বসিয়ে dark-এর জন্য আলাদা ছবি দাও (`linux-first-week-dark.jpg`), তাহলে dark theme-এ সেটা নিজে বসবে।
-2. **Category-র ছবি:** লেখায় `cover` না দিলে তার category-র ছবি আসে। ফাইলের নাম হুবহু এই, `public/blog/`-এ রাখো (.jpg, .png বা .webp):
-   - `cover-technical.jpg`
-   - `cover-learning-journal.jpg`
-   - `cover-project-stories.jpg`
-   - `cover-research-ideas.jpg`
-   - `cover-personal-reflections.jpg`
+### Cover ছবি (চার ধাপের ক্রম, নিজে থেকে বাছাই হয়)
+1. **লেখার নিজের `cover`:** `lib/posts.ts`-এ `cover: "/blog/linux-first-week.jpg"` লিখলে সেটাই আসে।
+2. **লেখার নম্বর ধরে ছবি:** `public/blog/article-001-cover.png`। নম্বরটা লেখার ক্রমিক নম্বর ("No. 001" = সবচেয়ে পুরোনো লেখা)। ফাইলটা রাখলেই কাজ করে, কোডে কিছু লিখতে হয় না।
+3. **Category-র ছবি:** `cover-technical.png`, `cover-learning-journal.png`, `cover-project-stories.png`, `cover-research-ideas.png`, `cover-personal-reflections.png`।
+4. **কিছু না থাকলে** typographic cover (category-র নাম আর "No. 003")।
 
-   Dark-এর জন্য নামের শেষে `-dark` বসাও: `cover-technical-dark.jpg`। যে category-র dark ছবি নেই, সেখানে dark theme-এও light ছবিটাই দেখাবে।
-3. **কোনো ছবি না থাকলে** typographic cover (category-র নাম আর "No. 003") আসে।
-
-ছবি রাখার পর build করে push করলেই হবে, কোডে কিছু বদলাতে হবে না। ছবির মাপ 16:10 (যেমন 1200×750), আর 300KB-এর নিচে।
+প্রতিটার dark সংস্করণের জন্য নামের শেষে `-dark` বসাও (`article-001-cover-dark.png`)। dark ছবি না থাকলে dark theme-এও light ছবিটাই দেখায়।
+ফাইল `.jpg`, `.png` বা `.webp` হতে পারে। ছবির মাপ 16:10 (যেমন 1200×750), আর বড় ফাইলকে ছোট করে নাও।
 
 ### Category (এই পাঁচটার একটা বেছে নাও)
 `Technical`, `Learning journal`, `Project stories`, `Research & ideas`, `Personal reflections`
@@ -213,36 +208,38 @@ export const now = {
 ### Course আর link (resources)
 `lib/learning.ts`-এর `resources` তালিকায় নতুন course বা link যোগ করো:
 ```ts
-{ topic: "Git", title: "ঠিক নামটা এখানে লেখো", note: "এক লাইনে কী এটা", url: "https://..." },
+{ topic: "uv", title: "ঠিক নামটা এখানে লেখো", note: "এক লাইনে কী এটা", url: "https://...", added: "2027-01-05" },
 ```
-**প্রতিটা link-এর একটা নাম দাও** (`title`)। শুধু URL দেখালে পাতা কুৎসিত দেখায়। YouTube link থেকে `?si=...` অংশটা বাদ দিও, ওটা শুধু ট্র্যাকিং। লেখার ভেতরের `references`-এও একই নিয়ম: `{ title: "নাম", url: "..." }`।
+- **প্রতিটা link-এর একটা নাম দাও** (`title`)। শুধু URL দেখালে পাতা কুৎসিত দেখায়। YouTube link থেকে `?si=...` অংশটা বাদ দিও।
+- `added` হলো যেদিন থেকে link-টা ব্যবহার শুরু করেছ। পাতায় "Added 5 Jan 2027 · Phase 2"-এর মতো দেখায়, Phase তারিখ থেকে নিজে ঠিক হয়।
+- **সাম্প্রতিক ১০টা link** খোলা থাকে। পুরোনোগুলো যে Phase-এ যোগ হয়েছিল সেই Phase অনুযায়ী ভাঁজ হয়ে থাকে।
+- লেখার ভেতরের `references`-এও একই নিয়ম: `{ title: "নাম", url: "..." }`।
 
 ### Log বড় হলে (নিজে নিজেই সামলায়)
-- **সাম্প্রতিক ১০টা entry** সবসময় খোলা থাকে। বাকিগুলো **মাস অনুযায়ী ভাঁজ** হয়ে যায় ("January 2027 · 22 entries")। মাসের নাম চাপলে খোলে। এটা তারিখ থেকে নিজে হয়, তুমি কিছু করবে না।
-- **নতুন Phase শুরু হলে** `lib/learning.ts`-এর `phases` তালিকার শেষে একটা object যোগ করো, শুরুর তারিখ সহ:
-  ```ts
-  { id: "phase-1", title: "Phase 1 · Python and mathematics", start: "2027-03-01" },
-  ```
-  আর আগের phase-এ এক লাইনের `summary` লিখে দাও (কী শেষ করলে)। আগের phase তখন নিজে "Completed" হিসেবে ভাঁজ হয়ে যাবে, আর কোন entry কোন phase-এর সেটা তারিখ দেখে নিজেই ঠিক হবে।
-- একই সময়ে `now` (ওপরে দেখানো "Where I am now") হালনাগাদ করতে ভুলো না: নতুন `phase`, `focus` আর `short`।
-- Entry যোগ করার নিয়ম আগের মতোই: `log`-এর ওপরে একটা, আর কিছু না।
+- **সাম্প্রতিক ১০টা entry** খোলা থাকে। বাকিগুলো **মাস অনুযায়ী ভাঁজ** হয় ("January 2027 · 22 entries")। Log একটাই, সব Part-এর entry এক জায়গায়।
+- প্রতিটা entry-র তারিখের পাশে তার Phase দেখায় ("20 Dec 2026 · Phase 0")। Phase তারিখ থেকে নিজে ঠিক হয়। দুটো Phase একসাথে চললে কোনটা হবে বাছতে entry-তে `phase: "phase-3"` লিখতে পারো, নইলে লাগে না।
+- `label` লেখা এখন ঐচ্ছিক। না লিখলে `date` থেকে তৈরি হয়।
 
-### Checkpoint (ছয় মাসের review)
-`lib/learning.ts`-এর `checkpoints` তালিকায় প্রতিটার একটা `due` তারিখ আছে। পাতায় অবস্থা নিজে থেকে বদলায়:
-- **Upcoming:** `due` তারিখ আসেনি।
-- **Due:** `due` তারিখ পার হয়ে গেছে কিন্তু review লেখা হয়নি। (পাতাটা দিনে একবার নতুন হয়, তাই তারিখের পর এক দিনের মধ্যে বদলে যায়।)
-- **Reviewed:** তুমি `review` লিখেছ।
+### Plan-এর তিনটা Part আর Phase
+Plan তিন ভাগে: **Core Track, Supporting skills, Advanced specialization**। মোট ১৯টা Phase (`TOTAL_PHASES`)। কোনো Part-এ Phase না থাকলে সেটা "Not started yet" দেখায়, Phase যোগ করলেই চালু হয়।
 
-Review শেষ করে এভাবে লেখো:
+নতুন Phase শুরু করতে `phases` তালিকার শেষে একটা object যোগ করো, **কোন Part-এর** সেটাসহ:
 ```ts
-{
-  month: 6,
-  due: "2027-06-13",
-  review: "চার-পাঁচ লাইন: কী শিখলাম, কোথায় পিছিয়ে আছি, পরের ছয় মাসে কী করব।",
-  post: "month-6-review",   // ঐচ্ছিক: বড় লেখা প্রকাশ করলে তার slug। তখন "Read the full review" link আসে
-},
+{ id: "phase-1", title: "Phase 1 · Python and mathematics", part: "core", start: "2027-01-05" },
 ```
-তুমি এগিয়ে বা পিছিয়ে গেলে `due` তারিখ বদলে দাও, তারিখগুলো আনুমানিক। "Due" থাকা অবস্থায় লুকোনোর চেষ্টা কোরো না, ওটা তোমার নিজের কাছে সৎ থাকার চিহ্ন।
+- একই Part-এ পরের Phase শুরু হলে আগেরটা নিজে "Completed" হয়। আলাদা Part-এ Phase একসাথে চলতে পারে।
+- Part বদলে গেলে বা হাতে শেষ করতে চাইলে আগের Phase-এ `end: "2027-01-04"` দাও।
+- আগের Phase-এ এক লাইনের `summary` (কী শেষ করলে) দিলে সেটা Completed অবস্থায় দেখায়।
+- শেষ হওয়া Phase বাদ যায় না, পাতায় থেকে যায়, আর "N of 19 phases completed" নিজে গোনে।
+- Phase শুরুর দিন `now` (`phase`, `focus`, `short`) হালনাগাদ করতে ভুলো না।
+
+### "To revisit" pointer (আবার শেখার চিহ্ন)
+কোনো log entry-তে এই দুটো লাইন যোগ করলে সেটা পাতার "To revisit" তালিকায় ওঠে:
+```ts
+revisit: "partial",          // "partial" = অল্প বুঝেছি, "again" = ভালো করে শিখতে হবে
+revisitTopic: "systemd",     // তালিকায় যে ছোট নামে দেখাবে
+```
+আবার শিখে নিলে `revisited: "2027-01-20"` যোগ করো। তখন তালিকা থেকে সরে যায়, আর log-এ "Revisited 20 Jan 2027" দেখায়।
 
 ### নিয়ম
 - Log-এ শুধু শেষ করা কাজ। "শিখব" বা "শিখছি" এখানে নয়, ওটা `now`-এ।
@@ -303,12 +300,12 @@ Review শেষ করে এভাবে লেখো:
 ### ছয় মাসে একবার (checkpoint)
 - Checkpoint পাশে লেখা বদলাও (`checkpoints` তালিকা), যা হয়েছে সেটা log-এ লেখো।
 - About-এর "What I'm doing now" আর "Where I'm headed" নতুন করে পড়ো, এখনো সত্যি কিনা দেখো।
-- `public/llms.txt` আর `app/layout.tsx`-এর description বর্তমান অবস্থার সাথে মেলাও।
+- `app/layout.tsx`-এর description বর্তমান অবস্থার সাথে মেলাও। (`/llms.txt` নিজে হালনাগাদ হয়।)
 
 ### জীবনে বড় কিছু বদলালে যা যা হালনাগাদ করবে
 | কী বদলাল | কোথায় বদলাবে |
 |---|---|
-| TAISU নাম বদলাল বা company হলো | `app/taisu/page.tsx`, `app/about/page.tsx` (FAQ আর "Where I'm headed"), `public/llms.txt`, `app/layout.tsx` |
+| TAISU নাম বদলাল বা company হলো | `app/taisu/page.tsx`, `app/about/page.tsx` (FAQ আর "Where I'm headed"), `app/layout.tsx` |
 | নতুন email বা social account | `lib/site.ts` |
 | নতুন পরিচয় (কাজ, পড়াশোনা) | `app/page.tsx`, `app/about/page.tsx`, `app/layout.tsx`-এর description |
 | নতুন ছবি | `public/me.jpg` ফাইল বদলাও (নাম একই রাখো) |

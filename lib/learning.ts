@@ -3,24 +3,73 @@
 
 export const now = {
   phase: "Phase 0 · Foundation and development environment",
-  focus: "Docker (basics)",
+  focus: "Docker basics",
   // Short version used in the Home hero
-  short: "uv Finished. Learning Docker basics.",
+  short: "Finished uv. Learning Docker basics",
 };
 
-export type LogEntry = { date: string; label: string; text: string };
+// The plan has three parts. A part only shows activity once it has a phase.
+export type PartId = "core" | "supporting" | "advanced";
+export type Part = { id: PartId; title: string; blurb: string };
+export const parts: Part[] = [
+  { id: "core", title: "Core Track", blurb: "What AI engineering rests on." },
+  {
+    id: "supporting",
+    title: "Supporting skills",
+    blurb: "Such as data structures and algorithms, introduced gradually alongside the core.",
+  },
+  {
+    id: "advanced",
+    title: "Advanced specialization",
+    blurb: "Comes last. Rust, C and C++, and CUDA belong to this stage, not to now.",
+  },
+];
 
-// Phases split the log. Each entry belongs to a phase by its date, so entries need no extra field.
-// When a new phase starts, add it here with its start date (newest last). The one before it
-// becomes "Completed", and you can give it a one-line `summary` of what you finished.
-export type Phase = { id: string; title: string; start: string; summary?: string };
+// How many phases the whole plan has.
+export const TOTAL_PHASES = 19;
+
+// To start a new phase, add an object here (newest last) with its part and start date.
+// - A phase is completed when a later phase starts in the SAME part, or when you set `end`.
+//   Phases in different parts can run side by side.
+// - Log entries and links join a phase by their date. Nothing else to write.
+// - `summary` is an optional one-line "what I finished", shown when the phase is completed.
+export type Phase = { id: string; title: string; part: PartId; start: string; end?: string; summary?: string };
 export const phases: Phase[] = [
   {
     id: "phase-0",
     title: "Phase 0 · Foundation and development environment",
+    part: "core",
     start: "2026-12-13",
   },
+  // When Phase 1 starts, remove the two slashes in front of each line and fill in the title and part.
+  // Phase 0 then becomes "Completed" by itself if Phase 1 is also in the Core Track.
+  // If Phase 1 is in another part, give Phase 0 an `end` date instead, for example end: "2026-12-27".
+  // {
+  //   id: "phase-1",
+  //   title: "Phase 1 · (name of the phase)",
+  //   part: "core", // "core", "supporting" or "advanced"
+  //   start: "2026-12-28",
+  // },
 ];
+
+// A pointer you can put on a log entry.
+//   "partial": I understood this only a little.
+//   "again":   I need to learn this better.
+// Add `revisitTopic` (a short name for the "To revisit" list). When you have been back to it,
+// add `revisited: "YYYY-MM-DD"` and it leaves the list.
+export type Revisit = "partial" | "again";
+
+// `phase` is optional: use it only if two phases overlap and you want to choose which one.
+// `label` is optional: the date text is made from `date` when you leave it out.
+export type LogEntry = {
+  date: string;
+  label?: string;
+  text: string;
+  phase?: string;
+  revisit?: Revisit;
+  revisitTopic?: string;
+  revisited?: string;
+};
 
 // Newest first.
 export const log: LogEntry[] = [
@@ -28,6 +77,8 @@ export const log: LogEntry[] = [
     date: "2026-12-27",
     label: "27 Dec 2026",
     text: "Docker: Explored Docker workflows, Docker Compose, Dockerfiles, and basic YAML. Practiced building and running a Python container, troubleshooting Docker DNS, and debugging application errors. Need more practice with Compose and YAML to understand them better.",
+    revisit: "again",
+    revisitTopic: "Docker Compose and YAML",
   },
   {
     date: "2026-12-26",
@@ -42,7 +93,7 @@ export const log: LogEntry[] = [
   {
     date: "2026-12-24",
     label: "24 Dec 2026",
-    text: "Exploring Ruff: Explored Ruff, an all-in-one Python tool for linting, formatting, and maintaining a consistent coding style through custom configurations.",
+    text: "Ruff: Explored Ruff, an all-in-one Python tool for linting, formatting and keeping a consistent coding style through custom configuration.",
   },
   {
     date: "2026-12-24",
@@ -52,7 +103,9 @@ export const log: LogEntry[] = [
   {
     date: "2026-12-23",
     label: "23 Dec 2026",
-    text: "Git & GitHub Completed: Completed the course, covering Git rebase, pushing code to GitHub, Pull Requests, and open-source workflows. Hands-on open-source contributions still need practice.",
+    text: "Git & GitHub Completed: Finished the course, covering Git rebase, pushing code to GitHub, pull requests and open-source workflows. Hands-on open-source contributions still need practice.",
+    revisit: "again",
+    revisitTopic: "Open-source contributions",
   },
   {
     date: "2026-12-22",
@@ -88,21 +141,25 @@ export const log: LogEntry[] = [
     date: "2026-12-19",
     label: "19 Dec 2026",
     text: "Networking, SSH and tmux. I understand networking a little. SSH confused me, because I'm on WSL and couldn't run an SSH server. Later I learned about the OpenSSH server, which is how I can practise networking and SSH.",
+    revisit: "partial",
+    revisitTopic: "Networking",
   },
   {
     date: "2026-12-19",
     label: "19 Dec 2026",
     text: "Processes and systemd. I understand processes well. I need more work on systemd.",
+    revisit: "again",
+    revisitTopic: "systemd",
   },
     {
     date: "2026-12-18",
     label: "18 Dec 2026",
-    text: "Today, I learned about standard input/output (I/O) and pipes in Linux, and how to use them to chain commands together.",
+    text: "Standard input/output (I/O) and pipes in Linux, and how to chain commands together.",
   },
   {
     date: "2026-12-17",
     label: "17 Dec 2026",
-    text: "Linux users, groups, and permissions. Also completed this portfolio building.",
+    text: "Linux users, groups and permissions. I also finished building this portfolio.",
   },
   {
     date: "2026-12-16",
@@ -142,17 +199,20 @@ export const checkpoints: Checkpoint[] = [
 ];
 
 // Courses and links I learn from. Always give a link a name; a bare URL looks bad on the page.
-export const resources = [
-  { topic: "Linux", title: "Learn Linux on the Command Line (Full 8-Hour Hands-On Course)", note: "The course I followed", url: "https://youtu.be/t8ImptcC0zk" },
-  { topic: "Linux", title: "Linux Command Line Cheat Sheet", note: "The cheat sheet I learned from", url: "https://linuxcommandlinesheet.netlify.app/" },
-  { topic: "Git", title: "Learn Git – Full Course for Beginners", note: "The course I followed", url: "https://youtu.be/zTjRZNkhiEU" },
-  { topic: "Git", title: "Git Official Documentation", note: "The documentation I learned from", url: "https://git-scm.com/docs" },
-  { topic: "uv", title: "Python Tutorial: UV - A Faster, All-in-One Package Manager to Replace Pip and Venv", note: "The course I followed", url: "https://youtu.be/AMdG7IjgSPM" },
-  { topic: "uv", title: "uv Official Documentation", note: "The documentation I learned from", url: "https://docs.astral.sh/uv/" },
-  { topic: "Ruff", title: "Python Tutorial: Ruff - A Fast Linter & Formatter to Replace Multiple Tools and Improve Code Quality", note: "The course I followed", url: "https://youtu.be/828S-DMQog8" },
-  { topic: "Ruff", title: "Ruff Official Documentation", note: "The documentation I learned from", url: "https://beta.ruff.rs/docs/" },
-  { topic: "Docker", title: "Docker Tutorial for Beginners [FULL COURSE in 3 Hours]", note: "The course I followed", url: "https://youtu.be/3c-iBn73dDE" },
-  { topic: "Docker", title: "Docker Tutorial For Beginners - How To Containerize Python Applications", note: "The course I followed", url: "https://youtu.be/bi0cKgmRuiA" },
+// `added` is the date you started using the link. Its phase is worked out from that date.
+// Always give a link a name (`title`); a bare URL looks bad on the page.
+export type Resource = { topic: string; title: string; note: string; url: string; added: string };
+export const resources: Resource[] = [
+  { topic: "Linux", title: "Learn Linux on the Command Line (Full 8-Hour Hands-On Course)", note: "The course I followed", url: "https://youtu.be/t8ImptcC0zk", added: "2026-12-14" },
+  { topic: "Linux", title: "Linux Command Line Cheat Sheet", note: "The cheat sheet I learned from", url: "https://linuxcommandlinesheet.netlify.app/", added: "2026-12-14" },
+  { topic: "Git", title: "Learn Git – Full Course for Beginners", note: "The course I followed", url: "https://youtu.be/zTjRZNkhiEU", added: "2026-12-21" },
+  { topic: "Git", title: "Git Official Documentation", note: "The documentation I learned from", url: "https://git-scm.com/docs", added: "2026-12-21" },
+  { topic: "uv", title: "Python Tutorial: UV - A Faster, All-in-One Package Manager to Replace Pip and Venv", note: "The course I followed", url: "https://youtu.be/AMdG7IjgSPM", added: "2026-12-24" },
+  { topic: "uv", title: "uv Official Documentation", note: "The documentation I learned from", url: "https://docs.astral.sh/uv/", added: "2026-12-24" },
+  { topic: "Ruff", title: "Python Tutorial: Ruff - A Fast Linter & Formatter to Replace Multiple Tools and Improve Code Quality", note: "The course I followed", url: "https://youtu.be/828S-DMQog8", added: "2026-12-24" },
+  { topic: "Ruff", title: "Ruff Official Documentation", note: "The documentation I learned from", url: "https://beta.ruff.rs/docs/", added: "2026-12-24" },
+  { topic: "Docker", title: "Docker Tutorial for Beginners [FULL COURSE in 3 Hours]", note: "The course I followed", url: "https://youtu.be/3c-iBn73dDE", added: "2026-12-26" },
+  { topic: "Docker", title: "Docker Tutorial For Beginners - How To Containerize Python Applications", note: "The course I followed", url: "https://youtu.be/bi0cKgmRuiA", added: "2026-12-27" },
 ];
 
 export const books = [

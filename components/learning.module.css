@@ -1,0 +1,95 @@
+/* Styles for the Learning page components. Kept here so globals.css stays untouched. */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding-inline: 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-size: 0.8125rem;
+  line-height: 1;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.chipAgain {
+  border-color: var(--accent);
+}
+.chipDone {
+  color: var(--text-3);
+}
+
+.entryMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+/* To revisit */
+.revisitRow {
+  display: grid;
+  gap: 4px 24px;
+  align-items: baseline;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 720px) {
+  .revisitRow {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+}
+
+/* Plan parts */
+.progress {
+  margin-top: 16px;
+}
+.part {
+  display: grid;
+  gap: 12px 32px;
+  padding-block: 24px;
+  border-top: 1px solid var(--line);
+}
+.part:last-child {
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 720px) {
+  .part {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+}
+.phaseList {
+  display: grid;
+  gap: 20px;
+}
+.phaseHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+.empty {
+  color: var(--text-3);
+  font-size: 0.9375rem;
+}
+
+/* Links */
+.resourceRow {
+  display: grid;
+  gap: 4px 24px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+@media (min-width: 720px) {
+  .resourceRow {
+    grid-template-columns: 120px minmax(0, 1fr) auto;
+  }
+}
+.resourceList {
+  border-top: 1px solid var(--line);
+}
+.foldIntro {
+  margin-top: 24px;
+  margin-bottom: 8px;
+}

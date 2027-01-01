@@ -44,7 +44,7 @@ export default function Footer() {
 
         <div className="footer-base">
           <p className="meta">© {new Date().getFullYear()} Susmito Datta</p>
-          <p className="meta">Built with Next.js and TypeScript</p>
+          <p className="meta">Thanks for stopping by. I&apos;m still learning, and this page will keep growing with me.</p>
         </div>
       </div>
     </footer>

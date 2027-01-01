@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import LearningLog from "@/components/LearningLog";
 import CheckpointList from "@/components/CheckpointList";
-import { books, exercises, now, resources } from "@/lib/learning";
+import PlanParts, { PhaseProgress } from "@/components/PlanParts";
+import ResourceList from "@/components/ResourceList";
+import RevisitList from "@/components/RevisitList";
+import { books, exercises, now } from "@/lib/learning";
 
 // Rebuilt at most once a day so a checkpoint turns to "Due" on its date
 export const revalidate = 86400;
@@ -42,6 +45,8 @@ export default function LearningPage() {
         </div>
       </section>
 
+      <RevisitList />
+
       <section className="section" aria-labelledby="log-h">
         <h2 className="h2" id="log-h" style={{ marginBottom: 32 }}>
           Log
@@ -75,15 +80,10 @@ export default function LearningPage() {
               A relaxed schedule of 30 to 36 months: four to five focused hours a day, five days a week, and one full day
               of rest.
             </p>
+            <PhaseProgress />
           </div>
           <div className="stack-24" style={{ maxWidth: 640 }}>
-            <p className="body-2">
-              The plan has three parts. The <strong style={{ color: "var(--text)", fontWeight: 500 }}>Core Track</strong>{" "}
-              is what AI engineering rests on. <strong style={{ color: "var(--text)", fontWeight: 500 }}>Supporting skills</strong>,
-              such as data structures and algorithms, are introduced gradually alongside it.{" "}
-              <strong style={{ color: "var(--text)", fontWeight: 500 }}>Advanced specialization</strong> comes last. Rust, C and
-              C++ and CUDA are for that later stage, not for now.
-            </p>
+            <PlanParts />
             <p className="body-2">
               I review progress every six months, and I&apos;ll post what each review found here.
             </p>
@@ -97,17 +97,7 @@ export default function LearningPage() {
         <h2 className="h2" id="res-h" style={{ marginBottom: 24 }}>
           Courses and links
         </h2>
-        <div className="rows">
-          {resources.map((r) => (
-            <div className="row" key={r.url}>
-              <p className="row-label">{r.topic}</p>
-              <a className="link" href={r.url} target="_blank" rel="noopener noreferrer" style={{ justifySelf: "start" }}>
-                {r.title}
-              </a>
-              <p className="meta">{r.note}</p>
-            </div>
-          ))}
-        </div>
+        <ResourceList />
       </section>
 
       <section className="section" aria-labelledby="books-h">

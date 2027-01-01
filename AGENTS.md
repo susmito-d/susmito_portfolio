@@ -1,3 +1,27 @@
+<!-- BEGIN:project-notes -->
+
+## Project notes for AI assistants
+
+This is Susmito Datta's personal portfolio (Next.js App Router, TypeScript, plain CSS). He plans the design, structure and content; assistants help with code. Please keep to these rules.
+
+**Content is honest.** The site only says what he has actually done. Unfinished work is labelled "In progress" or "Coming soon". Do not invent experience, results, dates or quotes. TAISU is a name, not a registered company, and he is not presented as a founder or CEO. Case studies describe how a project was built; they mention AI help only where he has chosen to.
+
+**Where things live.** Content is data, not markup:
+- `lib/projects.ts` for projects, `lib/posts.ts` for articles, `lib/learning.ts` for the learning log, phases, links, checkpoints and books, `lib/site.ts` for email, socials and navigation.
+- Phases and the plan's three parts are worked out from dates and the `part` field in `lib/learning.ts`. `lib/learning-utils.ts` holds that logic.
+- `/llms.txt` is generated from those data files (`app/llms.txt/route.ts`). Do not hand-edit a static copy.
+
+**Keep the change small.**
+- Do not edit `app/globals.css` unless he asks. New styles go in a CSS Module next to the component.
+- Keep the public URLs (`/work`, `/blog`, `/learning`, ...). They are already indexed by Google.
+- Keep the visual style: flat surfaces, hairline borders, two typefaces, no gradients, glows or glass effects.
+- Dynamic route `params` is a Promise in this Next.js version: use `const { slug } = await params`.
+- Run `npm run build` before finishing. It must pass.
+
+**Do not commit secrets.** The contact form key lives in `.env.local` and in Vercel's environment variables.
+
+<!-- END:project-notes -->
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

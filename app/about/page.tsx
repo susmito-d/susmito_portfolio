@@ -71,7 +71,7 @@ export default function AboutPage() {
             </div>
             <div>
               <dt>Works with</dt>
-              <dd>Python, Pygame, Linux(Ubuntu), Git & GitHub</dd>
+              <dd>Python, Pygame, Linux (Ubuntu), Git and GitHub</dd>
             </div>
             <div>
               <dt>Started on</dt>
@@ -102,7 +102,7 @@ export default function AboutPage() {
             <h2 className="h2">What I&apos;m doing now</h2>
             <p className="body-2">
               I left university so I could study AI engineering full time. In December 2026 I began a self-taught plan
-              that runs for roughly three years, starting with Linux(Ubuntu) and the development environment. I write down what
+              that runs for roughly three years, starting with Linux (Ubuntu) and the development environment. I write down what
               I learn on the <Link className="link" href="/learning">Learning page</Link>.
             </p>
             <p className="body-2">
