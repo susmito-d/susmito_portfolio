@@ -1,6 +1,7 @@
 /* Styles for the Learning page components. Kept here so globals.css stays untouched. */
 
 .chip {
+  justify-self: start; /* keeps the label text-width when rows stack on phones */
   display: inline-flex;
   align-items: center;
   height: 22px;
