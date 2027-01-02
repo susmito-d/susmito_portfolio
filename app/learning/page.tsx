@@ -5,6 +5,7 @@ import PlanParts, { PhaseProgress } from "@/components/PlanParts";
 import ResourceList from "@/components/ResourceList";
 import RevisitList from "@/components/RevisitList";
 import { books, exercises, now } from "@/lib/learning";
+import { phaseInfos } from "@/lib/learning-utils";
 
 // Rebuilt at most once a day so a checkpoint turns to "Due" on its date
 export const revalidate = 86400;
@@ -17,6 +18,17 @@ export const metadata: Metadata = {
 };
 
 export default function LearningPage() {
+  const active = phaseInfos().filter((p) => p.status === "in-progress");
+  const current = active.find((p) => p.part === "core") ?? active[0];
+  const started =
+    current &&
+    new Date(current.start + "T00:00:00Z").toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    });
+
   return (
     <div className="wrap page">
       <header className="stack-24" style={{ marginBottom: 72 }}>
@@ -40,7 +52,7 @@ export default function LearningPage() {
             {now.phase}
           </p>
           <p className="body-2">
-            Started 29 December 2026. Current focus: {now.focus}.
+            {started ? `Started ${started}. ` : ""}Current focus: {now.focus.replace(/\.$/, "")}.
           </p>
         </div>
       </section>

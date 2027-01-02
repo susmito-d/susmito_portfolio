@@ -48,7 +48,6 @@ export default function PostList({ items }: { items: PostListItem[] }) {
   // The featured article only appears in the unfiltered view, so it is never shown twice.
   const featured = !filtering ? items.find((i) => i.featured) ?? items[0] : undefined;
   const rest = featured ? results.filter((i) => i.slug !== featured.slug) : results;
-  const shown = rest.slice(0, visible);
 
   return (
     <div>
@@ -108,8 +107,9 @@ export default function PostList({ items }: { items: PostListItem[] }) {
       ) : (
         <>
           <div className="post-grid">
-            {shown.map((p) => (
-              <Link key={p.slug} href={`/blog/${p.slug}`} className="post-card">
+            {/* Every post stays in the HTML for search engines; later ones are hidden until "Load more" */}
+            {rest.map((p, i) => (
+              <Link key={p.slug} href={`/blog/${p.slug}`} className="post-card" hidden={i >= visible}>
                 <PostCover cover={p.cover} coverDark={p.coverDark} category={p.category} number={p.number} />
                 <div className="stack-8">
                   <Meta p={p} />
@@ -121,10 +121,10 @@ export default function PostList({ items }: { items: PostListItem[] }) {
             ))}
           </div>
 
-          {rest.length > shown.length && (
+          {rest.length > visible && (
             <div className="load-more">
               <button type="button" className="btn btn-secondary" onClick={() => setVisible((v) => v + PAGE_SIZE)}>
-                Load more ({rest.length - shown.length})
+                Load more ({rest.length - visible})
               </button>
             </div>
           )}

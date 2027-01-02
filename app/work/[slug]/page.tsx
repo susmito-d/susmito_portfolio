@@ -19,7 +19,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${project.name} — case study`,
     description: `${project.blurb} Case study: the problem, the approach, what was built and the result.`,
     alternates: { canonical: `/work/${project.slug}` },
-    openGraph: { type: "article", title: `${project.name} — case study`, description: project.blurb },
+    openGraph: {
+      type: "article",
+      title: `${project.name} — case study`,
+      description: project.blurb,
+      images: [project.image],
+    },
   };
 }
 

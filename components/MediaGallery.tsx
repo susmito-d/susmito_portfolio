@@ -141,6 +141,7 @@ export default function MediaGallery({
           <div
             role="dialog"
             aria-modal="true"
+            aria-label={`${projectName} media viewer`}
             onClick={close}
             style={{
               position: "fixed",
@@ -169,7 +170,7 @@ export default function MediaGallery({
               right: 20,
               background: "rgba(255,255,255,0.1)",
               border: "none",
-              borderRadius: 999,
+              borderRadius: 6,
               width: 44,
               height: 44,
               display: "flex",
@@ -199,7 +200,7 @@ export default function MediaGallery({
                   transform: "translateY(-50%)",
                   background: "rgba(255,255,255,0.1)",
                   border: "none",
-                  borderRadius: 999,
+                  borderRadius: 6,
                   width: 52,
                   height: 52,
                   alignItems: "center",
@@ -224,7 +225,7 @@ export default function MediaGallery({
                   transform: "translateY(-50%)",
                   background: "rgba(255,255,255,0.1)",
                   border: "none",
-                  borderRadius: 999,
+                  borderRadius: 6,
                   width: 52,
                   height: 52,
                   alignItems: "center",

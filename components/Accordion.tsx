@@ -17,6 +17,7 @@ export default function Accordion({ items }: { items: Item[] }) {
             <h3>
               <button
                 type="button"
+                id={`acc-trigger-${i}`}
                 className="acc-trigger"
                 aria-expanded={isOpen}
                 aria-controls={`acc-panel-${i}`}
@@ -26,7 +27,7 @@ export default function Accordion({ items }: { items: Item[] }) {
                 <ChevronDown size={18} strokeWidth={1.5} />
               </button>
             </h3>
-            <div className="acc-panel" id={`acc-panel-${i}`} data-open={isOpen} role="region">
+            <div className="acc-panel" id={`acc-panel-${i}`} data-open={isOpen} role="region" aria-labelledby={`acc-trigger-${i}`}>
               <div>
                 <p>{item.answer}</p>
               </div>

@@ -6,7 +6,7 @@ import { now } from "@/lib/learning";
 import { BASE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About Susmito Datta",
+  title: "About",
   description:
     "Susmito Datta is a self-taught software builder from Bangladesh. He learned to code on an Android phone, left university to study AI engineering full time, and writes about what he learns in public.",
   alternates: { canonical: "/about" },

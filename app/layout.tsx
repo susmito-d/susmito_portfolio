@@ -8,28 +8,24 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { BASE_URL, SOCIALS } from "@/lib/site";
 
-const SITE_TITLE = "Susmito Datta — Software builder learning AI engineering";
+const SITE_TITLE = "Susmito Datta — Software & AI";
 const SITE_DESCRIPTION =
-  "Susmito Datta is a self-taught software builder from Bangladesh. He left university to study AI engineering full time, and shares his projects, learning log and writing in public.";
+  "Susmito Datta is a self-taught software builder from Bangladesh studying AI engineering full time, sharing projects, a learning log and writing.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
     default: SITE_TITLE,
-    template: "%s | Susmito Datta",
+    template: "%s · Susmito Datta",
   },
   description: SITE_DESCRIPTION,
+  // No title, description or url here: each page then previews as itself.
   openGraph: {
     type: "website",
-    url: BASE_URL,
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
     siteName: "Susmito Datta",
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
   },
 };
 
